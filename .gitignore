@@ -1,0 +1,11 @@
+node_modules/
+config/admin.json
+data/backups/
+*.tmp
+
+public/index.html
+public/404.html
+public/jeux/**/index.html
+public/jeux/index.html
+public/sitemap.xml
+public/llms.txt

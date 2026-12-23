@@ -1,0 +1,12 @@
+export const W = 480;
+export const H = 640;
+export const COLS = 10;
+export const ROWS = 22;
+export const HIDDEN = 2;
+export const CELL = 28;
+export const BX = 100;
+export const BY = 40;
+export const GROUND_Y = 606;
+export const FONT = 'ui-monospace, "Cascadia Code", Menlo, Consolas, monospace';
+export const FONT_DISPLAY = '"Press Start 2P", ui-monospace, monospace';
+export const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;

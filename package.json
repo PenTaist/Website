@@ -1,0 +1,17 @@
+{
+  "name": "pentaist.fr",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Portfolio de PenTaist : site statique généré + service d'administration.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node src/build.js",
+    "dev": "node --watch-path=src --watch-path=data server.js",
+    "start": "NODE_ENV=production node server.js",
+    "set-password": "node bin/set-password.js",
+    "images": "python3 bin/make-images.py"
+  }
+}

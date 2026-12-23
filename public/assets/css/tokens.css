@@ -1,0 +1,60 @@
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: "Space Grotesk", "Arial Black", Impact, system-ui, sans-serif;
+  --font-sans: "Space Grotesk", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --pad: clamp(1.1rem, 4vw, 3rem);
+  --header-h: 4rem;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-snap: cubic-bezier(0.7, 0, 0.2, 1);
+  --section-gap: clamp(5rem, 14vw, 11rem);
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e0b0a;
+  --bg-2: #161110;
+  --bg-3: #1f1815;
+  --ink: #f3e9de;
+  --muted: #a3907f;
+  --line: rgb(243 233 222 / 0.12);
+  --line-strong: rgb(243 233 222 / 0.28);
+  --hot: #ff4d1f;
+  --hot-text: #ff6a3d;
+  --amber: #ffb13b;
+  --blood: #e5262c;
+  --ok: #8bd450;
+  --on-hot: #0e0b0a;
+  --split-a: #ff2a2a;
+  --split-b: #ffb13b;
+  --grain-opacity: 0.09;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f2ebe1;
+  --bg-2: #e9dfd2;
+  --bg-3: #dfd2c2;
+  --ink: #16100c;
+  --muted: #6b5848;
+  --line: rgb(22 16 12 / 0.13);
+  --line-strong: rgb(22 16 12 / 0.32);
+  --hot: #e03c0f;
+  --hot-text: #b52e06;
+  --amber: #b86e00;
+  --blood: #c41d22;
+  --ok: #2f7d17;
+  --on-hot: #f2ebe1;
+  --split-a: #e5262c;
+  --split-b: #f29a00;
+  --grain-opacity: 0.06;
+}

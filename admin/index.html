@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administration</title>
+  <link rel="icon" href="/favicon.ico">
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script type="module" src="/admin/admin.js"></script>
+</head>
+<body>
+  <header class="admin-bar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">P</span><span>Admin</span></a>
+    <div class="admin-bar-actions" data-when="authed" hidden>
+      <a class="btn btn-ghost" href="/" target="_blank" rel="noopener">Voir le site</a>
+      <button class="btn btn-ghost" type="button" data-logout>Déconnexion</button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="login card" data-when="guest" hidden>
+      <h1>Connexion</h1>
+      <form data-login>
+        <label for="password">Mot de passe</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256">
+        <button class="btn btn-primary" type="submit">Se connecter</button>
+        <p class="form-error" data-login-error role="alert"></p>
+      </form>
+    </section>
+
+    <section class="dashboard" data-when="authed" hidden>
+      <div class="dash-head">
+        <div role="tablist" class="tabs" aria-label="Sections">
+          <button role="tab" type="button" aria-selected="true" aria-controls="panel-projects" id="tab-projects">Projets</button>
+          <button role="tab" type="button" aria-selected="false" aria-controls="panel-skills" id="tab-skills">Compétences</button>
+          <button role="tab" type="button" aria-selected="false" aria-controls="panel-profile" id="tab-profile">Profil</button>
+        </div>
+        <button class="btn btn-primary" type="button" data-save>Enregistrer et publier</button>
+      </div>
+      <p class="dirty-hint" data-dirty hidden>Modifications non enregistrées</p>
+
+      <div role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" data-panel="projects"></div>
+      <div role="tabpanel" id="panel-skills" aria-labelledby="tab-skills" data-panel="skills" hidden></div>
+      <div role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" data-panel="profile" hidden></div>
+    </section>
+  </main>
+
+  <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+</body>
+</html>

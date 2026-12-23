@@ -1,0 +1,81 @@
+.page-title {
+  font-size: clamp(3rem, 12vw, 10rem);
+  margin-bottom: 1.5rem;
+}
+
+.page-lead {
+  max-width: 40rem;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.not-found {
+  min-height: 90vh;
+}
+
+.not-found .page-title {
+  font-size: clamp(2rem, 6vw, 4.5rem);
+}
+
+.nf-code {
+  position: relative;
+  margin: 0;
+  font: 900 clamp(8rem, 38vw, 28rem) / 0.8 var(--font-display);
+  letter-spacing: -0.06em;
+  color: var(--ink);
+}
+
+.nf-code::before,
+.nf-code::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  animation: nf-glitch 2.4s steps(1) infinite;
+}
+
+.nf-code::before {
+  color: var(--split-a);
+  clip-path: inset(10% 0 55% 0);
+  transform: translateX(-0.04em);
+}
+
+.nf-code::after {
+  color: var(--split-b);
+  clip-path: inset(60% 0 8% 0);
+  transform: translateX(0.04em);
+  animation-delay: 0.3s;
+}
+
+[data-theme="light"] .nf-code::before,
+[data-theme="light"] .nf-code::after {
+  mix-blend-mode: multiply;
+}
+
+@keyframes nf-glitch {
+  0%,
+  100% {
+    clip-path: inset(10% 0 55% 0);
+  }
+  20% {
+    clip-path: inset(40% 0 30% 0);
+    transform: translateX(0.06em);
+  }
+  40% {
+    clip-path: inset(75% 0 5% 0);
+  }
+  60% {
+    clip-path: inset(0 0 85% 0);
+    transform: translateX(-0.03em);
+  }
+  80% {
+    clip-path: inset(50% 0 45% 0);
+  }
+}
+
+.nf-log {
+  margin: 0 0 2rem;
+  color: var(--muted);
+  font: 0.85rem/1.7 var(--font-mono);
+}

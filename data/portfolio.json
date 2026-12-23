@@ -1,0 +1,154 @@
+{
+  "profile": {
+    "name": "PenTaist",
+    "role": "Ingénieur systèmes",
+    "tagline": "Je conçois, sécurise et automatise des infrastructures.",
+    "about": [
+      "Passionné par le numérique depuis plus de 10 ans, je suis ingénieur systèmes, spécialisé dans les systèmes et réseaux.",
+      "Mon terrain de jeu : l'infrastructure et la cybersécurité. Je monte, durcis et automatise des environnements Linux, du réseau jusqu'aux services.",
+      "Je propose mes services numériques à la demande et je défends l'open source et les technologies libres."
+    ],
+    "location": "France",
+    "available": true,
+    "email": "",
+    "socials": [
+      {
+        "label": "Discord",
+        "url": "https://discord.gg/Tr7jp3Fcxp"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/PenTaist"
+      }
+    ]
+  },
+  "skills": [
+    {
+      "category": "Systèmes",
+      "items": [
+        {
+          "name": "Linux (Debian, RHEL)",
+          "level": 90
+        },
+        {
+          "name": "Windows Server / AD",
+          "level": 70
+        },
+        {
+          "name": "Virtualisation (Proxmox)",
+          "level": 80
+        },
+        {
+          "name": "Bash",
+          "level": 85
+        }
+      ]
+    },
+    {
+      "category": "Réseaux & sécurité",
+      "items": [
+        {
+          "name": "TCP/IP, VLAN, routage",
+          "level": 85
+        },
+        {
+          "name": "Pare-feu (pfSense, nftables)",
+          "level": 75
+        },
+        {
+          "name": "Durcissement & audit",
+          "level": 70
+        },
+        {
+          "name": "VPN (WireGuard)",
+          "level": 80
+        }
+      ]
+    },
+    {
+      "category": "DevOps",
+      "items": [
+        {
+          "name": "Docker / Podman",
+          "level": 80
+        },
+        {
+          "name": "Ansible",
+          "level": 65
+        },
+        {
+          "name": "Git & CI/CD",
+          "level": 75
+        },
+        {
+          "name": "Nginx / Apache",
+          "level": 85
+        }
+      ]
+    },
+    {
+      "category": "Développement",
+      "items": [
+        {
+          "name": "HTML / CSS",
+          "level": 85
+        },
+        {
+          "name": "JavaScript",
+          "level": 75
+        },
+        {
+          "name": "Python",
+          "level": 75
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "blockfarmers",
+      "title": "BlockFarmers",
+      "description": "Projet communautaire auquel je contribue activement : infrastructure, hébergement et maintenance des services.",
+      "tags": [
+        "Infra",
+        "Hébergement",
+        "Communauté"
+      ],
+      "status": "active",
+      "year": 2024,
+      "url": "https://blockfarmers.fr/",
+      "repo": "",
+      "featured": true
+    },
+    {
+      "id": "fiber",
+      "title": "Fiber",
+      "description": "Communauté et projet collaboratif, avec un serveur Discord ouvert à tous.",
+      "tags": [
+        "Discord",
+        "Communauté"
+      ],
+      "status": "active",
+      "year": 2024,
+      "url": "https://discord.gg/vVGMv6wnfX",
+      "repo": "",
+      "featured": false
+    },
+    {
+      "id": "penbash",
+      "title": "PenBash",
+      "description": "Collection de scripts Bash pour automatiser des tâches d'administration système.",
+      "tags": [
+        "Bash",
+        "Linux",
+        "Open source"
+      ],
+      "status": "inactive",
+      "year": 2022,
+      "url": "",
+      "repo": "https://github.com/PenTaist/PenBash",
+      "featured": false
+    }
+  ],
+  "updatedAt": "2026-12-22T11:23:30.630Z"
+}

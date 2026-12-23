@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+# Décommenter pour refuser l'entraînement des IA tout en restant indexé par les moteurs classiques.
+# User-agent: GPTBot
+# User-agent: CCBot
+# User-agent: Google-Extended
+# User-agent: Applebot-Extended
+# User-agent: ClaudeBot
+# User-agent: meta-externalagent
+# Disallow: /
+
+Sitemap: https://pentaist.fr/sitemap.xml

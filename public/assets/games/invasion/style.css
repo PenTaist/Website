@@ -1,0 +1,1382 @@
+@font-face {
+  font-family: "Orbitron";
+  src: url("/assets/fonts/orbitron.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --g-bg: #03060c;
+  --g-fg: #dff8ff;
+  --g-muted: #86abbd;
+  --g-accent: #ffb52e;
+  --g-accent-2: #5ef2ff;
+  --g-panel: rgb(94 242 255 / 0.07);
+  --g-border: rgb(94 242 255 / 0.3);
+  --g-font: "Orbitron", "Eurostile", "Segoe UI Variable Display", system-ui, sans-serif;
+  --g-ui-font: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  --g-radius: 0;
+  --cy: #5ef2ff;
+  --am: #ffb52e;
+  --rd: #ff4d5e;
+  --gr: #34e07a;
+  --steel: linear-gradient(145deg, #3a4b5a 0, #16212b 24%, #0d151c 56%, #1d2a35 82%, #0a1015);
+  --panel-w: 14px;
+  --hub: 0px;
+}
+
+html:has(.g-invasion) {
+  background: #02040a;
+}
+
+body.g-invasion {
+  background: transparent;
+}
+
+/* ---------- Décor : l'extérieur et l'intérieur du cockpit ---------- */
+
+.g-invasion .g-scene {
+  --panel-w: 14px;
+}
+
+.g-invasion .g-scene-1 {
+  display: block;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 18% 8%, rgb(110 70 200 / 0.3), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 88% 30%, rgb(30 110 190 / 0.25), transparent 70%),
+    #02040a;
+}
+
+.g-invasion .g-scene-1::before,
+.g-invasion .g-scene-1::after {
+  content: "";
+  position: absolute;
+  inset: -520px 0 0;
+  animation: cockpit-stars 70s linear infinite;
+}
+
+.g-invasion .g-scene-1::before {
+  --tile: 340px;
+  background-size: 340px 340px;
+  background-image:
+    radial-gradient(1.2px 1.2px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 120px, #bfe9ff, transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px, #fff, transparent),
+    radial-gradient(1px 1px at 230px 210px, #fff, transparent),
+    radial-gradient(1px 1px at 300px 90px, #ffe9b8, transparent),
+    radial-gradient(1.2px 1.2px at 60px 260px, #fff, transparent),
+    radial-gradient(1px 1px at 190px 310px, #bfe9ff, transparent),
+    radial-gradient(1.6px 1.6px at 320px 280px, #fff, transparent);
+}
+
+.g-invasion .g-scene-1::after {
+  --tile: 520px;
+  background-size: 520px 520px;
+  background-image:
+    radial-gradient(1px 1px at 70px 90px, rgb(255 255 255 / 0.7), transparent),
+    radial-gradient(1px 1px at 250px 40px, rgb(255 255 255 / 0.6), transparent),
+    radial-gradient(1px 1px at 410px 190px, rgb(255 255 255 / 0.7), transparent),
+    radial-gradient(1px 1px at 120px 380px, rgb(255 255 255 / 0.6), transparent),
+    radial-gradient(1px 1px at 470px 450px, rgb(255 255 255 / 0.7), transparent);
+  animation-duration: 120s;
+}
+
+@keyframes cockpit-stars {
+  to {
+    transform: translateY(var(--tile));
+  }
+}
+
+.g-invasion .g-scene-2 {
+  display: block;
+  left: 50%;
+  bottom: -118vmin;
+  width: 150vmin;
+  aspect-ratio: 1;
+  margin-left: -75vmin;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 14% 3.5% at 34% 7%, rgb(255 255 255 / 0.32), transparent),
+    radial-gradient(ellipse 18% 4% at 62% 11%, rgb(255 255 255 / 0.22), transparent),
+    radial-gradient(ellipse 12% 6% at 48% 16%, rgb(110 190 120 / 0.35), transparent),
+    radial-gradient(circle at 50% 0%, #3b8ff0 0, #1953c4 18%, #0c2c78 40%, #050f2c 70%);
+  box-shadow:
+    0 -10px 50px -2px rgb(110 200 255 / 0.5),
+    inset 0 22px 36px -12px rgb(190 235 255 / 0.85);
+}
+
+.g-invasion .g-scene-3,
+.g-invasion .g-scene-4,
+.g-invasion .g-scene-7,
+.g-invasion .g-scene-8,
+.g-invasion .g-scene-10 {
+  display: none;
+}
+
+.g-invasion .g-scene-5,
+.g-invasion .g-scene-6 {
+  display: block;
+  top: 0;
+  bottom: 0;
+  width: var(--panel-w);
+  container-type: inline-size;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 18px, rgb(94 242 255 / 0.28) 18px 20px),
+    linear-gradient(90deg, #070c11, #1b2733 55%, #0a1016);
+}
+
+.g-invasion .g-scene-5 {
+  left: 0;
+  border-right: 1px solid rgb(94 242 255 / 0.45);
+}
+
+.g-invasion .g-scene-6 {
+  right: 0;
+  border-left: 1px solid rgb(94 242 255 / 0.45);
+  background:
+    repeating-linear-gradient(180deg, transparent 0 18px, rgb(94 242 255 / 0.28) 18px 20px),
+    linear-gradient(270deg, #070c11, #1b2733 55%, #0a1016);
+}
+
+.g-invasion .g-scene-5::before,
+.g-invasion .g-scene-5::after,
+.g-invasion .g-scene-6::before,
+.g-invasion .g-scene-6::after {
+  display: none;
+}
+
+.g-invasion .g-scene-9 {
+  display: none;
+}
+
+.g-invasion .g-scene-11 {
+  display: block;
+  inset: 0;
+  background: radial-gradient(ellipse 85% 80% at 50% 45%, transparent 55%, rgb(0 0 0 / 0.7));
+}
+
+@media (min-width: 1000px) and (min-aspect-ratio: 5/4) {
+  .g-invasion .g-scene {
+    --panel-w: clamp(14px, calc(50vw - (100dvh - 8.4rem) * 0.375 - 3.3rem), 280px);
+    --hub: clamp(0px, calc(var(--panel-w) - 56px), 150px);
+    --ly: calc(4.9rem + var(--hub) + 0.9rem);
+  }
+
+  .g-invasion .g-scene-5,
+  .g-invasion .g-scene-6 {
+    background:
+      linear-gradient(180deg, rgb(94 242 255 / 0.08), transparent 30%),
+      repeating-linear-gradient(180deg, transparent 0 3px, rgb(0 0 0 / 0.18) 3px 4px),
+      linear-gradient(90deg, #070c11, #15202a 70%, #0b1219);
+  }
+
+  .g-invasion .g-scene-6 {
+    background:
+      linear-gradient(180deg, rgb(94 242 255 / 0.08), transparent 30%),
+      repeating-linear-gradient(180deg, transparent 0 3px, rgb(0 0 0 / 0.18) 3px 4px),
+      linear-gradient(270deg, #070c11, #15202a 70%, #0b1219);
+  }
+
+  .g-invasion .g-scene-5::before,
+  .g-invasion .g-scene-6::before {
+    display: none;
+    content: "";
+    position: absolute;
+    left: 18px;
+    right: 8px;
+    top: calc(4.9rem + var(--hub) + 2.6rem);
+    bottom: 8.5rem;
+    overflow: hidden;
+    color: rgb(94 242 255 / 0.78);
+    font: 500 10px/1.75 var(--g-ui-font);
+    letter-spacing: 0.06em;
+    white-space: pre;
+    animation: cockpit-flicker 5s steps(1) infinite;
+  }
+
+  .g-invasion .g-scene-5::before {
+    content: "▸ SYS/NAV\A ALT  412.8 KM\A VEL  7.81 KM/S\A INC  51.6°\A CAP  087°\A ───────────\A ▸ SYS/ARM\A CANON    ARMÉ\A BOUCLIER  100%\A MUNITION  ∞\A ───────────\A ▸ SYS/COM\A CH.07    ACTIF\A LIAISON  SAT-4";
+  }
+
+  .g-invasion .g-scene-6::before {
+    content: "▸ SCAN/RADAR\A SIG     47\A DIST    12.4 KM\A MENACE  ÉLEVÉE\A ───────────\A ▸ SYS/PWR\A RÉACT.   98%\A TEMP    341 K\A ───────────\A ▸ SYS/VIE\A O2      21.0%\A PRESS   1.01 BAR\A FC      72 BPM";
+  }
+
+  .g-invasion .g-scene-5::after {
+    display: none;
+    content: "";
+    position: absolute;
+    left: 18px;
+    bottom: 4.2rem;
+    width: 94px;
+    height: 70px;
+    background:
+      repeating-linear-gradient(0deg, var(--cy) 0 3px, transparent 3px 5px) 0 100% / 10px 72% no-repeat,
+      repeating-linear-gradient(0deg, var(--cy) 0 3px, transparent 3px 5px) 16px 100% / 10px 45% no-repeat,
+      repeating-linear-gradient(0deg, var(--am) 0 3px, transparent 3px 5px) 32px 100% / 10px 88% no-repeat,
+      repeating-linear-gradient(0deg, var(--cy) 0 3px, transparent 3px 5px) 48px 100% / 10px 60% no-repeat,
+      repeating-linear-gradient(0deg, var(--cy) 0 3px, transparent 3px 5px) 64px 100% / 10px 32% no-repeat,
+      repeating-linear-gradient(0deg, var(--gr) 0 3px, transparent 3px 5px) 80px 100% / 10px 66% no-repeat,
+      repeating-linear-gradient(90deg, rgb(94 242 255 / 0.12) 0 10px, transparent 10px 16px);
+    animation: cockpit-flicker 3.4s steps(1) infinite;
+  }
+
+  .g-invasion .g-scene-6::after {
+    display: none;
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 3.6rem;
+    width: 96px;
+    aspect-ratio: 1;
+    margin-left: -42px;
+    border-radius: 50%;
+    border: 1px solid rgb(94 242 255 / 0.6);
+    background:
+      conic-gradient(from 0deg, rgb(94 242 255 / 0.5), transparent 28%),
+      linear-gradient(rgb(94 242 255 / 0.3), rgb(94 242 255 / 0.3)) 50% 50% / 1px 100% no-repeat,
+      linear-gradient(rgb(94 242 255 / 0.3), rgb(94 242 255 / 0.3)) 50% 50% / 100% 1px no-repeat,
+      repeating-radial-gradient(circle, transparent 0 15px, rgb(94 242 255 / 0.3) 15px 16px),
+      #04141a;
+    animation: cockpit-spin 4.5s linear infinite;
+  }
+
+  .g-invasion .g-scene-3,
+  .g-invasion .g-scene-4 {
+    display: block;
+    top: 0;
+    bottom: 0;
+    width: 96px;
+    background: linear-gradient(90deg, #0b1319, #2a3a48 50%, #0b1319);
+  }
+
+  .g-invasion .g-scene-3 {
+    left: calc(var(--panel-w) + 6px);
+    clip-path: polygon(0 0, 28% 0, 100% 100%, 72% 100%);
+  }
+
+  .g-invasion .g-scene-4 {
+    right: calc(var(--panel-w) + 6px);
+    clip-path: polygon(72% 0, 100% 0, 28% 100%, 0 100%);
+  }
+
+  .g-invasion .g-scene-7,
+  .g-invasion .g-scene-8 {
+    display: block;
+    top: 4.9rem;
+    width: var(--hub);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 5px solid #34475a;
+    background: #01030a;
+    box-shadow:
+      0 0 0 3px #0a1117,
+      0 0 0 5px #52687b,
+      inset 0 0 20px #000,
+      0 0 26px rgb(94 242 255 / 0.18);
+  }
+
+  .g-invasion .g-scene-7 {
+    left: calc((var(--panel-w) - var(--hub)) / 2);
+  }
+
+  .g-invasion .g-scene-8 {
+    right: calc((var(--panel-w) - var(--hub)) / 2);
+  }
+
+  .g-invasion .g-scene-7::before,
+  .g-invasion .g-scene-8::before {
+    content: "";
+    position: absolute;
+    width: 230%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    animation: cockpit-orbit 40s ease-in-out infinite alternate;
+  }
+
+  .g-invasion .g-scene-7::before {
+    left: -70%;
+    top: 58%;
+    background: radial-gradient(circle at 45% 25%, #6fb8ff, #1c5bd0 40%, #0a2468 75%);
+    box-shadow: 0 0 22px 5px rgb(130 205 255 / 0.65);
+  }
+
+  .g-invasion .g-scene-8::before {
+    left: 40%;
+    top: 12%;
+    width: 70%;
+    background: radial-gradient(circle at 35% 30%, #f1f1f5, #a2a2b0 55%, #4b4b58);
+    box-shadow: -4px -2px 14px rgb(255 255 255 / 0.25);
+    animation-name: cockpit-drift;
+  }
+
+  .g-invasion .g-scene-7::after,
+  .g-invasion .g-scene-8::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      linear-gradient(135deg, rgb(255 255 255 / 0.32), transparent 36%),
+      radial-gradient(circle, transparent 60%, rgb(0 0 0 / 0.5));
+  }
+
+  .g-invasion .g-scene-9 {
+    display: block;
+    inset: 0;
+    --led-r: radial-gradient(circle 3px, #ff4d5e 0 55%, transparent 100%);
+    --led-g: radial-gradient(circle 3px, #34e07a 0 55%, transparent 100%);
+    --led-a: radial-gradient(circle 3px, #ffb52e 0 55%, transparent 100%);
+  }
+
+  .g-invasion .g-scene-9::before,
+  .g-invasion .g-scene-9::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-size: 8px 8px;
+    background-repeat: no-repeat;
+  }
+
+  .g-invasion .g-scene-9::before {
+    background-image: var(--led-g), var(--led-a), var(--led-g), var(--led-r), var(--led-g), var(--led-a);
+    background-position:
+      18px var(--ly), 34px var(--ly), 50px var(--ly),
+      right 18px top var(--ly), right 34px top var(--ly), right 50px top var(--ly);
+    animation: cockpit-blink 1.6s steps(1) infinite;
+  }
+
+  .g-invasion .g-scene-9::after {
+    background-image: var(--led-r), var(--led-g), var(--led-a), var(--led-a), var(--led-r), var(--led-g);
+    background-position:
+      18px var(--ly), 34px var(--ly), 50px var(--ly),
+      right 18px top var(--ly), right 34px top var(--ly), right 50px top var(--ly);
+    animation: cockpit-blink 2.3s steps(1) 0.7s infinite;
+    opacity: 0.2;
+  }
+
+  .g-invasion .g-scene-10 {
+    display: block;
+    left: var(--panel-w);
+    right: var(--panel-w);
+    bottom: 0;
+    height: 18px;
+    background:
+      repeating-linear-gradient(90deg, var(--cy) 0 3px, transparent 3px 14px) 50% 70% / 38% 3px no-repeat,
+      linear-gradient(180deg, #34475a, #0b1219);
+    clip-path: polygon(0 100%, 14px 0, calc(100% - 14px) 0, 100% 100%);
+  }
+}
+
+@media (min-width: 1000px) and (min-aspect-ratio: 5/4) and (min-height: 560px) {
+  .g-invasion .g-scene-5::after,
+  .g-invasion .g-scene-6::after {
+    display: block;
+  }
+}
+
+@container (min-width: 150px) {
+  .g-invasion .g-scene-5::before,
+  .g-invasion .g-scene-6::before {
+    display: block;
+  }
+}
+
+@keyframes cockpit-flicker {
+  0%,
+  92% {
+    opacity: 1;
+  }
+
+  94% {
+    opacity: 0.55;
+  }
+
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes cockpit-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes cockpit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cockpit-orbit {
+  to {
+    transform: translate(-14%, -10%);
+  }
+}
+
+@keyframes cockpit-drift {
+  to {
+    transform: translate(-45%, 12%);
+  }
+}
+
+/* ---------- Console supérieure ---------- */
+
+.g-invasion .g-app {
+  --g-bar-h: 3.6rem;
+}
+
+.g-invasion .g-bar {
+  position: relative;
+  gap: 0.9rem;
+  padding: 0.2rem clamp(1.1rem, 3vw, 2rem) 0.5rem;
+  border: 0;
+  background: linear-gradient(180deg, #243241, #111b24 45%, #090f15);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 24px) 100%, 24px 100%, 0 calc(100% - 14px));
+}
+
+.g-invasion .g-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.2) 0 2px, transparent 2px 10px),
+    #05090d;
+}
+
+.g-invasion .g-bar::after {
+  content: "";
+  position: absolute;
+  inset: auto 24px 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cy) 20%, var(--am) 50%, var(--cy) 80%, transparent);
+  opacity: 0.8;
+}
+
+.g-invasion .g-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  border: 1px solid rgb(94 242 255 / 0.4);
+  background: rgb(94 242 255 / 0.06);
+  color: var(--cy);
+  font: 700 0.68rem/1 var(--g-font);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+.g-invasion .g-back:hover {
+  background: rgb(255 181 46 / 0.12);
+  border-color: var(--am);
+  color: var(--am);
+}
+
+.g-invasion .g-title {
+  font: 900 1rem/1 var(--g-font);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--am);
+  text-shadow: 0 0 14px rgb(255 181 46 / 0.55);
+}
+
+.g-invasion .g-title::before,
+.g-invasion .g-title::after {
+  content: "//";
+  margin: 0 0.5em;
+  color: rgb(255 181 46 / 0.4);
+  letter-spacing: 0;
+}
+
+.g-invasion .g-hud {
+  gap: 0.7rem;
+}
+
+.g-invasion .g-hud-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.g-invasion .g-hud-label {
+  color: var(--g-muted);
+  font: 600 0.58rem/1 var(--g-font);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.g-invasion .g-hud b {
+  min-width: 5.6ch;
+  margin-left: 0.45rem;
+  padding: 0.28rem 0.5rem;
+  border: 1px solid rgb(255 181 46 / 0.4);
+  background:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.4) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #1c1005, #100a03);
+  box-shadow: inset 0 0 10px rgb(0 0 0 / 0.8);
+  color: #ffb52e;
+  font: 700 1rem/1 var(--g-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  text-align: right;
+  text-shadow: 0 0 9px rgb(255 181 46 / 0.75);
+}
+
+.g-invasion .g-hud-best b {
+  border-color: rgb(94 242 255 / 0.4);
+  background:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.4) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #04161b, #020c10);
+  color: var(--cy);
+  text-shadow: 0 0 9px rgb(94 242 255 / 0.75);
+}
+
+.g-invasion .is-record [data-best] {
+  color: #fff;
+  animation: cockpit-blink 0.8s steps(1) infinite;
+}
+
+.g-invasion .g-actions {
+  gap: 0.45rem;
+}
+
+.g-invasion .g-btn {
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid #3b4f5f;
+  background: linear-gradient(180deg, #2a3947, #121b23 70%);
+  color: var(--cy);
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+
+.g-invasion .g-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: repeating-linear-gradient(-45deg, var(--am) 0 4px, #15130e 4px 8px);
+  transition: height 0.15s;
+}
+
+.g-invasion .g-btn::after {
+  content: "";
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gr);
+  box-shadow: 0 0 6px var(--gr);
+}
+
+.g-invasion .g-btn[aria-pressed="true"]::after {
+  background: var(--rd);
+  box-shadow: 0 0 6px var(--rd);
+}
+
+.g-invasion .g-btn svg {
+  margin-top: 4px;
+}
+
+.g-invasion .g-btn:hover {
+  border-color: var(--am);
+  color: var(--am);
+}
+
+.g-invasion .g-btn:hover::before {
+  height: 2px;
+}
+
+.g-invasion .g-btn:active {
+  transform: translateY(1px);
+}
+
+/* ---------- Verrière ---------- */
+
+.g-invasion .g-main {
+  padding-top: 0.9rem;
+}
+
+.g-invasion .g-frame {
+  --g-frame-x: 36px;
+  --g-frame-y: 52px;
+  padding: 18px 18px 34px;
+  background: var(--steel);
+  clip-path: polygon(28px 0, calc(100% - 28px) 0, 100% 28px, 100% calc(100% - 28px), calc(100% - 28px) 100%, 28px 100%, 0 calc(100% - 28px), 0 28px);
+}
+
+.g-invasion .g-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 2px at 40px 8px, #9fb6c6, transparent),
+    radial-gradient(circle 2px at calc(100% - 40px) 8px, #9fb6c6, transparent),
+    radial-gradient(circle 2px at 40px calc(100% - 8px), #9fb6c6, transparent),
+    radial-gradient(circle 2px at calc(100% - 40px) calc(100% - 8px), #9fb6c6, transparent),
+    linear-gradient(135deg, rgb(255 255 255 / 0.24), transparent 20%, transparent 78%, rgb(0 0 0 / 0.6));
+}
+
+.g-invasion .g-frame::after {
+  content: "VERRIÈRE · " attr(data-label);
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  translate: -50% 0;
+  color: #6b8699;
+  font: 700 8px/1 var(--g-font);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.g-invasion .g-frame-i {
+  display: block;
+  z-index: 4;
+  width: 20px;
+  height: 20px;
+  border: 0 solid var(--cy);
+  opacity: 0.85;
+  animation: cockpit-flicker 6s steps(1) infinite;
+}
+
+.g-invasion .g-frame-1 {
+  top: 24px;
+  left: 24px;
+  border-width: 2px 0 0 2px;
+}
+
+.g-invasion .g-frame-2 {
+  top: 24px;
+  right: 24px;
+  border-width: 2px 2px 0 0;
+}
+
+.g-invasion .g-frame-3 {
+  bottom: 40px;
+  left: 24px;
+  border-width: 0 0 2px 2px;
+}
+
+.g-invasion .g-frame-4 {
+  right: 24px;
+  bottom: 40px;
+  border-width: 0 2px 2px 0;
+}
+
+.g-invasion .g-stage {
+  border-radius: 0;
+  box-shadow: none;
+  background: #02040a;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+}
+
+.g-invasion .g-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 90%, rgb(94 242 255 / 0.32) 99%, transparent);
+  animation: cockpit-sweep 7s linear infinite;
+}
+
+.g-invasion .g-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(rgb(94 242 255 / 0.4), rgb(94 242 255 / 0.4)) 50% 50% / 1px 14px no-repeat,
+    linear-gradient(rgb(94 242 255 / 0.4), rgb(94 242 255 / 0.4)) 50% 50% / 14px 1px no-repeat,
+    radial-gradient(circle, transparent 17px, rgb(94 242 255 / 0.22) 18px, transparent 19px),
+    linear-gradient(115deg, rgb(255 255 255 / 0.07), transparent 24%),
+    radial-gradient(ellipse at center, transparent 64%, rgb(0 0 0 / 0.38));
+  box-shadow: inset 0 0 0 1px rgb(94 242 255 / 0.4), inset 0 0 30px rgb(94 242 255 / 0.14);
+}
+
+@keyframes cockpit-sweep {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(12%);
+  }
+}
+
+.g-invasion .g-overlay {
+  background:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.18) 0 1px, transparent 1px 3px),
+    rgb(2 7 13 / 0.78);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.g-invasion .g-overlay-kicker {
+  color: var(--am);
+  font: 600 0.72rem var(--g-ui-font);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.g-invasion .g-overlay-title {
+  font-family: var(--g-font);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #fff 10%, var(--cy) 60%, #1d8fb0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgb(94 242 255 / 0.55));
+  text-shadow: none;
+}
+
+.g-invasion .g-overlay p {
+  color: #a7cddb;
+}
+
+.g-invasion .g-start {
+  min-height: 2.9rem;
+  border: 1px solid #ffd77a;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #ffd05a, #ff9d1f);
+  color: #1a0e00;
+  font-family: var(--g-font);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  box-shadow: 0 0 26px rgb(255 181 46 / 0.5), 0 5px 0 #8a5300;
+}
+
+.g-invasion .g-start::before {
+  content: "▸ ";
+}
+
+.g-invasion .g-start:active {
+  box-shadow: 0 0 26px rgb(255 181 46 / 0.5), 0 1px 0 #8a5300;
+}
+
+.g-invasion .g-help {
+  color: #6f8fa0;
+}
+
+@container (max-width: 260px) {
+  .g-invasion .g-start {
+    min-height: 0;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+  }
+
+  .g-invasion .g-start::before {
+    content: "";
+  }
+}
+
+.g-invasion .g-pad {
+  grid-template-columns: 1fr 1.6fr 1fr;
+}
+
+.g-invasion .g-pad-btn {
+  min-height: 3.2rem;
+  border: 1px solid rgb(94 242 255 / 0.55);
+  border-radius: 0;
+  background: linear-gradient(180deg, #1f2d3a, #0f171e);
+  color: var(--cy);
+  box-shadow: inset 0 0 14px rgb(94 242 255 / 0.15);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  font: 700 1.1rem var(--g-font);
+  letter-spacing: 0.1em;
+}
+
+.g-invasion .g-pad-btn:active {
+  background: var(--am);
+  color: #1a0e00;
+}
+
+/* ---------- Briefing de mission ---------- */
+
+.g-invasion .g-about {
+  position: relative;
+  width: min(100% - 2rem, 52rem);
+  margin: 2.5rem auto 4.5rem;
+  padding: 3.6rem 1.6rem 1.8rem;
+  border: 1px solid rgb(94 242 255 / 0.4);
+  background:
+    repeating-linear-gradient(0deg, rgb(94 242 255 / 0.035) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, rgb(8 18 26 / 0.96), rgb(3 8 12 / 0.97));
+  color: #93bdcc;
+  font: 0.9rem/1.7 var(--g-ui-font);
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+
+.g-invasion .g-about::before {
+  content: "■ TERMINAL // ECHO-7 · BRIEFING";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2.2rem;
+  padding: 0.65rem 1rem;
+  background:
+    radial-gradient(circle 4px at calc(100% - 40px) 50%, #34e07a 0 70%, transparent),
+    radial-gradient(circle 4px at calc(100% - 58px) 50%, #ffb52e 0 70%, transparent),
+    radial-gradient(circle 4px at calc(100% - 76px) 50%, #ff4d5e 0 70%, transparent),
+    linear-gradient(180deg, #1d2c39, #101b24);
+  border-bottom: 1px solid rgb(94 242 255 / 0.35);
+  color: var(--cy);
+  font: 700 0.62rem/1 var(--g-font);
+  letter-spacing: 0.22em;
+}
+
+.g-invasion .g-about::after {
+  content: "CLASSIFIÉ";
+  position: absolute;
+  top: 3.3rem;
+  right: 1.2rem;
+  padding: 0.25rem 0.8rem;
+  border: 3px double rgb(255 77 94 / 0.85);
+  color: rgb(255 77 94 / 0.85);
+  font: 900 clamp(0.9rem, 3vw, 1.4rem)/1 var(--g-font);
+  letter-spacing: 0.2em;
+  rotate: 7deg;
+  pointer-events: none;
+}
+
+.g-invasion .g-about-kicker {
+  color: var(--am);
+  font: 600 0.7rem var(--g-ui-font);
+  letter-spacing: 0.24em;
+}
+
+.g-invasion .g-about-kicker::before {
+  content: "> ";
+}
+
+.g-invasion .g-about h2 {
+  margin: 0.3rem 0 0.6rem;
+  color: #fff;
+  font: 900 clamp(1.2rem, 4.5vw, 1.8rem)/1.15 var(--g-font);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow: 0 0 16px rgb(94 242 255 / 0.4);
+}
+
+.g-invasion .g-about-head::after {
+  content: "ESCADRILLE ECHO-7 · TRANSPONDEUR ACTIF\A CAP 087 · ALT 412 KM · VEL 7.81 KM/S\A ──────────────────────────────";
+  display: block;
+  color: rgb(255 181 46 / 0.7);
+  font-size: 0.68rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow: hidden;
+}
+
+.g-invasion .g-about h3 {
+  margin: 1.6rem 0 0.5rem;
+  color: var(--cy);
+  font: 800 0.95rem var(--g-font);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.g-invasion .g-about h3::before {
+  content: "// ";
+  color: var(--am);
+}
+
+.g-invasion .g-about-block:last-child h3::after {
+  content: "_";
+  margin-left: 0.2em;
+  animation: cockpit-blink 1s steps(1) infinite;
+}
+
+.g-invasion .g-about p {
+  max-width: 62ch;
+}
+
+.g-invasion .g-about dl {
+  gap: 0.45rem 1.1rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid rgb(94 242 255 / 0.3);
+}
+
+.g-invasion .g-about dt {
+  color: var(--am);
+  font-size: 0.8rem;
+}
+
+.g-invasion .g-about dt::before {
+  content: "› ";
+}
+
+.g-invasion .g-others a {
+  padding: 0.45rem 0.9rem;
+  min-height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  border: 1px solid rgb(94 242 255 / 0.45);
+  border-radius: 0;
+  background: rgb(94 242 255 / 0.06);
+  color: var(--cy);
+  font: 600 0.74rem var(--g-font);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+.g-invasion .g-others a::before {
+  content: "[ ";
+}
+
+.g-invasion .g-others a::after {
+  content: " ]";
+}
+
+.g-invasion .g-others a:hover {
+  border-color: var(--am);
+  background: rgb(255 181 46 / 0.12);
+  color: var(--am);
+}
+
+/* ---------- Saut hors de l'hyperespace ---------- */
+
+.g-invasion .g-intro {
+  --intro-duration: 3200;
+  background: #000;
+}
+
+.g-invasion .g-intro-i {
+  display: block;
+}
+
+.g-invasion .g-intro-1,
+.g-invasion .g-intro-2 {
+  top: 50%;
+  left: 50%;
+  width: 220vmax;
+  height: 220vmax;
+  margin: -110vmax 0 0 -110vmax;
+  -webkit-mask-image: radial-gradient(circle farthest-side, transparent 8%, #000 22%, #000 40%, transparent 58%);
+  mask-image: radial-gradient(circle farthest-side, transparent 8%, #000 22%, #000 40%, transparent 58%);
+  opacity: 0;
+  animation: jump-in 1.15s cubic-bezier(0.45, 0, 0.85, 0.55) forwards;
+}
+
+.g-invasion .g-intro-1 {
+  background: repeating-conic-gradient(from 0deg, rgb(255 255 255 / 0.95) 0 0.5deg, transparent 0.5deg 2.6deg);
+}
+
+.g-invasion .g-intro-2 {
+  background: repeating-conic-gradient(from 1deg, rgb(94 242 255 / 0.8) 0 0.55deg, transparent 0.55deg 5.1deg);
+  animation-name: jump-in-b;
+}
+
+.g-invasion .g-intro-3 {
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, #fff 0, rgb(170 235 255 / 0.9) 18%, transparent 58%);
+  opacity: 0;
+  animation: jump-flash 1.3s ease-out 0.95s forwards;
+}
+
+.g-invasion .g-intro-4 {
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent),
+    radial-gradient(1px 1px at 28% 64%, #bfe9ff, transparent),
+    radial-gradient(1.5px 1.5px at 44% 12%, #fff, transparent),
+    radial-gradient(1px 1px at 58% 40%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 73% 78%, #ffe9b8, transparent),
+    radial-gradient(1px 1px at 86% 26%, #fff, transparent),
+    radial-gradient(1px 1px at 93% 58%, #bfe9ff, transparent),
+    radial-gradient(1px 1px at 20% 88%, #fff, transparent),
+    radial-gradient(ellipse 60% 40% at 80% 20%, rgb(60 90 190 / 0.3), transparent),
+    #02040a;
+  animation: jump-fade 0.8s ease-out 1.05s forwards;
+}
+
+.g-invasion .g-intro-5 {
+  left: 50%;
+  bottom: -78vmax;
+  width: 100vmax;
+  aspect-ratio: 1;
+  margin-left: -50vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 0%, #3b8ff0 0, #1953c4 16%, #0c2c78 38%, #050f2c 70%);
+  box-shadow: 0 -8px 46px 0 rgb(110 200 255 / 0.55), inset 0 20px 34px -12px rgb(190 235 255 / 0.8);
+  opacity: 0;
+  animation: jump-earth 1.6s cubic-bezier(0.2, 0.6, 0.2, 1) 1.1s forwards;
+}
+
+.g-invasion .g-intro-6 {
+  inset: 5vmin;
+  opacity: 0;
+  background:
+    linear-gradient(var(--cy), var(--cy)) 0 0 / 28px 2px no-repeat,
+    linear-gradient(var(--cy), var(--cy)) 0 0 / 2px 28px no-repeat,
+    linear-gradient(var(--cy), var(--cy)) 100% 0 / 28px 2px no-repeat,
+    linear-gradient(var(--cy), var(--cy)) 100% 0 / 2px 28px no-repeat,
+    linear-gradient(var(--cy), var(--cy)) 0 100% / 28px 2px no-repeat,
+    linear-gradient(var(--cy), var(--cy)) 0 100% / 2px 28px no-repeat,
+    linear-gradient(var(--cy), var(--cy)) 100% 100% / 28px 2px no-repeat,
+    linear-gradient(var(--cy), var(--cy)) 100% 100% / 2px 28px no-repeat;
+  animation: jump-fade 0.6s ease-out 1.3s forwards;
+}
+
+@keyframes jump-in {
+  0% {
+    opacity: 0;
+    transform: scale(2.6) rotate(0);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.22) rotate(12deg);
+  }
+}
+
+@keyframes jump-in-b {
+  0% {
+    opacity: 0;
+    transform: scale(3.2) rotate(0);
+  }
+
+  15% {
+    opacity: 0.9;
+  }
+
+  85% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-16deg);
+  }
+}
+
+@keyframes jump-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  14% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@keyframes jump-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes jump-earth {
+  from {
+    opacity: 0;
+    transform: translateY(20%);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.g-invasion .g-intro-text {
+  position: absolute;
+  left: 50%;
+  bottom: 17vh;
+  width: min(92vw, 31rem);
+  padding: 0;
+  translate: -50% 0;
+  text-align: left;
+}
+
+.g-invasion .g-intro-line,
+.g-invasion .g-intro-line:nth-child(n) {
+  position: relative;
+  margin: 0.4rem 0;
+  padding: 0.6rem 0.9rem 0.6rem 3.6rem;
+  border-left: 2px solid var(--cy);
+  background: linear-gradient(90deg, rgb(94 242 255 / 0.18), rgb(94 242 255 / 0.03));
+  color: #d5f8ff;
+  font: 700 clamp(0.74rem, 2.7vw, 0.92rem)/1.4 var(--g-font);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 1;
+  clip-path: inset(0 100% 0 0);
+  animation: radio-type 0.55s steps(24) forwards;
+}
+
+.g-invasion .g-intro-line:nth-child(1) {
+  animation-delay: 1.15s;
+}
+
+.g-invasion .g-intro-line:nth-child(2) {
+  animation-delay: 1.75s;
+}
+
+.g-invasion .g-intro-line:nth-child(3) {
+  animation-delay: 2.35s;
+}
+
+.g-invasion .g-intro-line::before {
+  content: "RX·01";
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--am);
+  font: 700 0.58rem/1 var(--g-ui-font);
+  letter-spacing: 0.12em;
+}
+
+.g-invasion .g-intro-line:nth-child(2)::before {
+  content: "RX·02";
+}
+
+.g-invasion .g-intro-line:nth-child(3)::before {
+  content: "RX·03";
+}
+
+@keyframes radio-type {
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.g-invasion .g-intro-skip {
+  color: var(--g-muted);
+  font-family: var(--g-ui-font);
+}
+
+/* ---------- Écrans réduits ---------- */
+
+@media (max-width: 900px) {
+  .g-invasion .g-title {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .g-invasion .g-app {
+    --g-bar-h: 6.1rem;
+  }
+
+  .g-invasion .g-bar {
+    display: grid;
+    grid-template: "back actions" 2.6rem "hud hud" 2.2rem / auto 1fr;
+    align-content: center;
+    gap: 0.45rem 0.5rem;
+    padding: 0.6rem 0.8rem 0.9rem;
+  }
+
+  .g-invasion .g-back {
+    grid-area: back;
+    padding: 0 0.7rem;
+  }
+
+  .g-invasion .g-actions {
+    grid-area: actions;
+    justify-content: flex-end;
+    gap: 0.3rem;
+  }
+
+  .g-invasion .g-hud {
+    grid-area: hud;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .g-invasion .g-hud-item {
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .g-invasion .g-hud b {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.9rem;
+  }
+
+  .g-invasion .g-frame {
+    --g-frame-x: 24px;
+    --g-frame-y: 40px;
+    padding: 12px 12px 28px;
+  }
+
+  .g-invasion .g-frame-i {
+    width: 14px;
+    height: 14px;
+  }
+
+  .g-invasion .g-frame-1,
+  .g-invasion .g-frame-2 {
+    top: 16px;
+  }
+
+  .g-invasion .g-frame-3,
+  .g-invasion .g-frame-4 {
+    bottom: 34px;
+  }
+
+  .g-invasion .g-frame-1,
+  .g-invasion .g-frame-3 {
+    left: 16px;
+  }
+
+  .g-invasion .g-frame-2,
+  .g-invasion .g-frame-4 {
+    right: 16px;
+  }
+
+  .g-invasion .g-frame::after {
+    bottom: 7px;
+    font-size: 7px;
+  }
+
+  .g-invasion .g-main {
+    padding-inline: 0.5rem;
+  }
+
+  .g-invasion .g-about {
+    padding: 3.4rem 1rem 1.4rem;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 520px) {
+  .g-invasion .g-app {
+    --g-bar-h: 3.2rem;
+  }
+
+  .g-invasion .g-bar {
+    padding-top: 0.1rem;
+    padding-bottom: 0.3rem;
+  }
+
+  .g-invasion .g-bar {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .g-invasion .g-back-text {
+    display: none;
+  }
+
+  .g-invasion .g-hud {
+    justify-content: flex-start;
+    margin-left: auto;
+  }
+
+  .g-invasion .g-hud-item {
+    flex: 0 0 auto;
+  }
+
+  .g-invasion .g-hud b {
+    flex: 0 0 auto;
+    min-width: 5.6ch;
+  }
+
+  .g-invasion .g-actions {
+    justify-content: flex-start;
+  }
+
+  .g-invasion .g-frame {
+    --g-frame-x: 20px;
+    --g-frame-y: 30px;
+    padding: 10px 10px 20px;
+  }
+
+  .g-invasion .g-frame-1,
+  .g-invasion .g-frame-2 {
+    top: 14px;
+  }
+
+  .g-invasion .g-frame-3,
+  .g-invasion .g-frame-4 {
+    bottom: 24px;
+  }
+
+  .g-invasion .g-frame-1,
+  .g-invasion .g-frame-3 {
+    left: 14px;
+  }
+
+  .g-invasion .g-frame-2,
+  .g-invasion .g-frame-4 {
+    right: 14px;
+  }
+
+  .g-invasion .g-frame::after {
+    display: none;
+  }
+
+  .g-invasion .g-main {
+    padding-top: 0.3rem;
+  }
+
+  .g-invasion .g-intro-text {
+    bottom: 8vh;
+  }
+
+  .g-invasion .g-intro-line,
+  .g-invasion .g-intro-line:nth-child(n) {
+    margin: 0.15rem 0;
+    padding-block: 0.3rem;
+  }
+}
+
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+  .g-invasion .g-app,
+  .g-invasion .g-app:has(.g-pad[data-layout]) {
+    --g-bar-h: 3.2rem;
+  }
+
+  .g-invasion .g-pad .g-pad-btn:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-invasion .g-scene *,
+  .g-invasion .g-scene::before,
+  .g-invasion .g-scene *::before,
+  .g-invasion .g-scene *::after,
+  .g-invasion .g-stage::before,
+  .g-invasion .g-frame-i,
+  .g-invasion .g-about *::after,
+  .g-invasion .is-record [data-best] {
+    animation: none !important;
+  }
+}

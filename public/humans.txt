@@ -1,0 +1,9 @@
+/* TEAM */
+Auteur : PenTaist
+Site : https://pentaist.fr
+GitHub : https://github.com/PenTaist
+
+/* SITE */
+Langue : français
+Technologies : HTML, CSS, JavaScript, Node.js
+Sans traceur, sans cookie, sans dépendance.
