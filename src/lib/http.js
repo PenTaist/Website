@@ -85,10 +85,13 @@ export const parseCookies = (header = '') =>
       .map(([k, ...v]) => [k, decodeURIComponent(v.join('='))]),
   );
 
+const VERSIONED = /^\/assets\/v\/[0-9a-f]{10}\//;
+
 export const serveFile = async (req, res, rootDir, urlPath, { csp, fallback } = {}) => {
+  const hashed = VERSIONED.test(urlPath);
   let decoded;
   try {
-    decoded = decodeURIComponent(urlPath);
+    decoded = decodeURIComponent(urlPath.replace(VERSIONED, '/assets/'));
   } catch {
     return send(res, 400, 'Bad request');
   }
@@ -109,7 +112,6 @@ export const serveFile = async (req, res, rootDir, urlPath, { csp, fallback } = 
   }
 
   const ext = path.extname(file);
-  const hashed = /[?&]v=/.test(req.url);
   res.writeHead(status, {
     ...securityHeaders(csp),
     'Content-Type': MIME[ext] ?? 'application/octet-stream',

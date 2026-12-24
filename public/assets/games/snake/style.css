@@ -5,6 +5,11 @@
   font-display: swap;
 }
 
+.g-snake .g-app {
+  --ratio: 672 / 480;
+  --ratio-n: 1.4;
+}
+
 :root {
   --g-bg: #1a0f07;
   --g-fg: #f6e7c4;
@@ -880,7 +885,12 @@ html:has(.g-snake) {
 
 @media (max-width: 860px) {
   .g-snake .g-title {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 

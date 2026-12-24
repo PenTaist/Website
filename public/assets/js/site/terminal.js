@@ -31,9 +31,8 @@ const FORTUNES = [
 
 export const initTerminal = () => {
   const term = document.querySelector('[data-terminal]');
-  const source = document.getElementById('site-data');
-  if (!term || !source) return;
-  const data = JSON.parse(source.textContent);
+  if (!term?.dataset.site) return;
+  const data = JSON.parse(term.dataset.site);
   const output = term.querySelector('[data-term-output]');
   const form = term.querySelector('[data-term-form]');
   const input = form.querySelector('input');

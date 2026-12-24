@@ -68,7 +68,7 @@
 }
 
 .nav-num {
-  opacity: 0.45;
+  opacity: var(--quiet);
   font-size: 0.65rem;
 }
 
@@ -106,7 +106,7 @@
 }
 
 .clock-zone {
-  opacity: 0.5;
+  opacity: var(--quiet);
 }
 
 .theme-switch,
@@ -121,7 +121,7 @@
 }
 
 .theme-switch span {
-  opacity: 0.4;
+  opacity: var(--quiet);
   transition: opacity 0.2s;
 }
 
@@ -306,6 +306,10 @@
 }
 
 .boot {
+  display: none;
+}
+
+.js .boot {
   position: fixed;
   inset: 0;
   z-index: 180;
@@ -319,12 +323,8 @@
   clip-path: inset(0 0 0 0);
 }
 
-.boot.is-done {
+.js .boot.is-done {
   clip-path: inset(0 0 100% 0);
-}
-
-.boot.is-skipped {
-  display: none;
 }
 
 .boot pre {

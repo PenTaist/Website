@@ -5,6 +5,11 @@
   font-display: swap;
 }
 
+.g-casse-briques .g-app {
+  --ratio: 480 / 640;
+  --ratio-n: 0.75;
+}
+
 :root {
   --g-bg: #0d0818;
   --g-fg: #fff1fa;

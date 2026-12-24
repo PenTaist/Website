@@ -423,13 +423,6 @@ createGame({
   width: WIDTH,
   height: HEIGHT,
   swipe: true,
-  pad: [
-    { action: 'up', label: '▲' },
-    { action: 'left', label: '◀' },
-    { action: 'right', label: '▶' },
-    { action: 'down', label: '▼' },
-  ],
-  padLayout: 'dpad',
   music: songs.calm,
   reset,
   update,

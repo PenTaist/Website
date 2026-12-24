@@ -5,6 +5,11 @@
   font-display: swap;
 }
 
+.g-invasion .g-app {
+  --ratio: 480 / 640;
+  --ratio-n: 0.75;
+}
+
 :root {
   --g-bg: #03060c;
   --g-fg: #dff8ff;
@@ -1183,7 +1188,12 @@ body.g-invasion {
 
 @media (max-width: 900px) {
   .g-invasion .g-title {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 

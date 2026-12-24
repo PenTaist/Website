@@ -62,16 +62,16 @@ const marquee = ({ skills }, reverse = false) => {
 
 const words = (text) => text.split(/\s+/).map((w) => html`<span class="w">${w} </span>`);
 
-const about = ({ profile }) => html`
+const about = (data) => html`
   <section class="section about" id="a-propos" aria-labelledby="about-title">
     ${sectionHead('01', 'about-title', 'À propos', 'whoami')}
-    <p class="statement" data-words>${words(profile.about[0] ?? profile.tagline)}</p>
+    <p class="statement" data-words>${words(data.profile.about[0] ?? data.profile.tagline)}</p>
     <div class="about-grid">
       <div class="about-text">
-        ${profile.about.slice(1).map((p) => html`<p>${p}</p>`)}
+        ${data.profile.about.slice(1).map((p) => html`<p>${p}</p>`)}
         <p class="about-hint">Essaie le terminal → tape <kbd>help</kbd>.</p>
       </div>
-      <div class="term" data-terminal>
+      <div class="term" data-terminal data-site="${JSON.stringify(terminalData(data))}">
         <div class="term-bar"><span></span><span></span><span></span><p>guest@pentaist: ~</p></div>
         <div class="term-body" data-term-output aria-live="polite">
           <p>Bienvenue sur pentaist.fr. Tape <b>help</b> pour la liste des commandes.</p>
@@ -86,7 +86,8 @@ const about = ({ profile }) => html`
 
 const bar = (level) => {
   const filled = Math.round((level / 100) * BAR);
-  return html`<span class="bar" aria-hidden="true">[${Array.from({ length: BAR }, (_, i) => html`<i${i < filled ? html` class="on"` : ''}>|</i>`)}]</span>`;
+  const cells = (cls, n) => (n ? html`<i class="${cls}">${'|'.repeat(n)}</i>` : '');
+  return html`<span class="bar" aria-hidden="true">[${cells('bar-on', filled)}${cells('bar-off', BAR - filled)}]</span>`;
 };
 
 const heat = (level) => (level >= 85 ? 'hot' : level >= 70 ? 'warm' : 'mild');

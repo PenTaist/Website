@@ -5,6 +5,11 @@
   font-display: swap;
 }
 
+.g-envol .g-app {
+  --ratio: 420 / 640;
+  --ratio-n: 0.65625;
+}
+
 :root {
   color-scheme: light;
   --g-bg: #f3e8cf;
@@ -38,7 +43,13 @@
 }
 
 html:has(.g-envol) {
-  background: #2a1a0e;
+  background: #f5ead0;
+}
+
+@media (min-width: 1100px) and (min-aspect-ratio: 5/4) and (min-height: 600px) {
+  html:has(.g-envol) {
+    background: #2a1a0e;
+  }
 }
 
 body.g-envol {
@@ -707,7 +718,12 @@ body.g-envol {
 
 @media (max-width: 900px) {
   .g-envol .g-title {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
@@ -744,7 +760,12 @@ body.g-envol {
   }
 
   .g-envol .g-title {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .g-envol .g-hud {

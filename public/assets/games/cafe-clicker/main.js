@@ -119,7 +119,7 @@ addEventListener('pagehide', save);
 const loop = (now) => {
   const raw = (now - last) / 1000;
   last = now;
-  const dt = Math.min(raw, 0.1);
+  const dt = Math.max(0, Math.min(raw, 0.1));
   if (raw > 1.5) eco.catchUp((raw - dt) * 1000);
   eco.tick(dt);
   scene.view = { counts: eco.state.counts, bonus: eco.state.bonus, cps: eco.cps };

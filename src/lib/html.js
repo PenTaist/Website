@@ -26,6 +26,3 @@ export const raw = (value) => new SafeHtml(String(value));
 
 export const jsonLd = (data) =>
   raw(`<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`);
-
-export const jsonData = (id, data) =>
-  raw(`<script type="application/json" id="${esc(id)}">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`);

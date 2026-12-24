@@ -39,6 +39,10 @@ def rounded(img, radius_ratio):
     return out
 
 
+def save_png(img, path):
+    img.quantize(256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.FLOYDSTEINBERG).save(path, optimize=True)
+
+
 def og_image(avatar):
     w, h = 1200, 630
     img = Image.new("RGB", (w, h), BG)
@@ -76,14 +80,14 @@ def main():
         resized.save(OUT / f"avatar-{size}.jpg", quality=84, optimize=True, progressive=True)
 
     og_image(avatar)
-    rounded(head.resize((192, 192), Image.LANCZOS), 0.22).save(OUT / "icon-192.png", optimize=True)
-    rounded(head.resize((512, 512), Image.LANCZOS), 0.22).save(OUT / "icon-512.png", optimize=True)
-    head.resize((512, 512), Image.LANCZOS).save(OUT / "icon-maskable.png", optimize=True)
-    head.resize((180, 180), Image.LANCZOS).save(OUT / "apple-touch-icon.png", optimize=True)
+    save_png(rounded(head.resize((192, 192), Image.LANCZOS), 0.22), OUT / "icon-192.png")
+    save_png(rounded(head.resize((512, 512), Image.LANCZOS), 0.22), OUT / "icon-512.png")
+    save_png(head.resize((512, 512), Image.LANCZOS), OUT / "icon-maskable.png")
+    save_png(head.resize((180, 180), Image.LANCZOS), OUT / "apple-touch-icon.png")
 
     favicon = rounded(head.resize((256, 256), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 120)), 0.25)
-    favicon.save(ROOT / "public" / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
-    favicon.resize((96, 96), Image.LANCZOS).save(OUT / "favicon-96.png", optimize=True)
+    favicon.save(ROOT / "public" / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+    save_png(favicon.resize((96, 96), Image.LANCZOS), OUT / "favicon-96.png")
     print(f"✔ Images générées dans {OUT}")
 
 

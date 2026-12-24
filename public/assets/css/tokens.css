@@ -28,6 +28,8 @@
   --muted: #a3907f;
   --line: rgb(243 233 222 / 0.12);
   --line-strong: rgb(243 233 222 / 0.28);
+  --dim: rgb(243 233 222 / 0.4);
+  --quiet: 0.52;
   --hot: #ff4d1f;
   --hot-text: #ff6a3d;
   --amber: #ffb13b;
@@ -48,11 +50,13 @@
   --muted: #6b5848;
   --line: rgb(22 16 12 / 0.13);
   --line-strong: rgb(22 16 12 / 0.32);
-  --hot: #e03c0f;
+  --dim: rgb(22 16 12 / 0.5);
+  --quiet: 0.7;
+  --hot: #c23108;
   --hot-text: #b52e06;
-  --amber: #b86e00;
+  --amber: #8f5500;
   --blood: #c41d22;
-  --ok: #2f7d17;
+  --ok: #2a7014;
   --on-hot: #f2ebe1;
   --split-a: #e5262c;
   --split-b: #f29a00;

@@ -214,7 +214,7 @@ export const createGame = (game) => {
   };
 
   const loop = (now) => {
-    const dt = Math.min((now - last) / 1000, 0.05);
+    const dt = Math.max(0, Math.min((now - last) / 1000, 0.05));
     last = now;
     if (state === 'running') {
       elapsed += dt;
@@ -268,21 +268,15 @@ export const createGame = (game) => {
   canvas.addEventListener('pointerup', (e) => state === 'running' && game.onPointer?.(api.toCanvas(e.clientX, e.clientY), 'up', api));
   if (game.swipe) onSwipe(canvas, (dir) => state === 'running' && press(dir));
 
-  (game.pad ?? []).forEach(({ action, label, area }) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = `g-pad-btn g-pad-${area ?? action}`;
-    button.textContent = label;
-    button.setAttribute('aria-label', action);
+  ui.pad.querySelectorAll('[data-action]').forEach((button) => {
+    const { action } = button.dataset;
     button.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       button.setPointerCapture(e.pointerId);
       press(action);
     });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((type) => button.addEventListener(type, () => release(action)));
-    ui.pad.append(button);
   });
-  ui.pad.dataset.layout = game.padLayout ?? 'none';
 
   document.addEventListener('visibilitychange', () => document.hidden && api.pause());
   addEventListener('blur', () => held.clear());

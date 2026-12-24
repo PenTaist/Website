@@ -1,7 +1,7 @@
 import { html } from '../lib/html.js';
 import { head } from './head.js';
 
-const styles = ['/assets/css/tokens.css', '/assets/css/base.css', '/assets/css/layout.css', '/assets/css/home.css', '/assets/css/pages.css'];
+export const siteStyles = ['/assets/css/tokens.css', '/assets/css/base.css', '/assets/css/layout.css', '/assets/css/home.css', '/assets/css/pages.css'];
 
 const nav = [
   { href: '/#a-propos', label: 'À propos' },
@@ -26,7 +26,7 @@ const header = (ctx, section) => html`
     </nav>
     <div class="header-tools">
       <p class="clock" aria-label="Heure à Paris"><span data-clock>--:--:--</span> <span class="clock-zone">PAR</span></p>
-      <button class="theme-switch" type="button" data-theme-toggle aria-label="Activer le thème clair">
+      <button class="theme-switch" type="button" data-theme-toggle aria-label="Sombre/Clair : passer au thème clair">
         <span class="theme-dark">Sombre</span><span class="theme-sep">/</span><span class="theme-light">Clair</span>
       </button>
       <button class="nav-toggle" type="button" data-nav-toggle aria-controls="main-nav" aria-expanded="false" aria-label="Ouvrir le menu">
@@ -58,8 +58,8 @@ export const layout = (ctx, page) => `<!DOCTYPE html>${html`
 <head>
   ${head(ctx, page)}
   <script src="${ctx.asset('/assets/js/theme-init.js')}"></script>
-  ${[...styles, ...(page.styles ?? [])].map((href) => html`<link rel="stylesheet" href="${ctx.asset(href)}">`)}
-  <script type="module" src="${ctx.asset('/assets/js/main.js')}"></script>
+  <link rel="stylesheet" href="${ctx.asset('/assets/css/site.css')}">
+  <script type="module" src="${ctx.asset('/assets/js/site.js')}"></script>
 </head>
 <body class="${page.bodyClass ?? ''}" id="top">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -68,6 +68,5 @@ export const layout = (ctx, page) => `<!DOCTYPE html>${html`
   ${header(ctx, page.section)}
   <main id="contenu" tabindex="-1">${page.body}</main>
   ${footer(ctx)}
-  ${page.dataScript ?? ''}
 </body>
 </html>`}`;

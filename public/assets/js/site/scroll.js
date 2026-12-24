@@ -19,7 +19,6 @@ export const initReveal = (reducedMotion) => {
     targets.forEach((el) => el.classList.add('is-visible'));
     return;
   }
-  document.querySelectorAll('.htop .bar').forEach((bar) => bar.querySelectorAll('i').forEach((el, i) => el.style.setProperty('--i', String(i))));
   targets.forEach((el) => !el.matches('.sec-head, .htop') && el.classList.add('reveal'));
   onVisible(targets, (el) => el.classList.add('is-visible'), { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
 };

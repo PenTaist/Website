@@ -221,7 +221,7 @@
 }
 
 .statement .w {
-  color: var(--line-strong);
+  color: var(--dim);
   transition: color 0.3s;
 }
 
@@ -405,37 +405,34 @@
 }
 
 .bar {
+  --bar-ls: -0.05em;
+  --cell: calc(1ch + var(--bar-ls));
   display: inline-flex;
   color: var(--muted);
-  letter-spacing: -0.05em;
+  letter-spacing: var(--bar-ls);
   white-space: nowrap;
 }
 
 .bar i {
   font-style: normal;
+}
+
+.bar-off {
   opacity: 0.18;
 }
 
-.bar i.on {
-  opacity: 1;
-  color: var(--ok);
+.bar-on {
+  background:
+    linear-gradient(90deg, var(--ok) calc(11 * var(--cell)), var(--amber) 0 calc(18 * var(--cell)), var(--hot) 0) 0 0 / 100% 100% no-repeat,
+    linear-gradient(color-mix(in srgb, var(--muted) 18%, transparent), color-mix(in srgb, var(--muted) 18%, transparent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: background-size 0.7s steps(24);
 }
 
-.bar i.on:nth-child(n + 12) {
-  color: var(--amber);
-}
-
-.bar i.on:nth-child(n + 19) {
-  color: var(--hot);
-}
-
-.js .htop:not(.is-visible) .bar i.on {
-  opacity: 0.18;
-  color: inherit;
-}
-
-.bar i {
-  transition: opacity 0.05s calc(var(--i, 0) * 30ms), color 0.05s calc(var(--i, 0) * 30ms);
+.js .htop:not(.is-visible) .bar-on {
+  background-size: 0 100%, auto;
 }
 
 .htop-filters {
@@ -524,7 +521,8 @@
   color: inherit;
 }
 
-.htop-table tbody tr:hover .bar i.on {
+.htop-table tbody tr:hover .bar-on {
+  background: none;
   color: inherit;
 }
 
@@ -1045,13 +1043,14 @@
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0 0.6rem;
     margin-bottom: 0.5rem;
+    container-type: inline-size;
   }
 
   .meter .bar {
-    display: flex;
+    --bar-ls: calc((100cqw - 26ch) / 26);
+    display: block;
     grid-column: 1 / -1;
     grid-row: 2;
-    justify-content: space-between;
   }
 
   .bar {

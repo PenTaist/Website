@@ -57,12 +57,6 @@ const game = {
   name: 'Invasion',
   width: W,
   height: H,
-  pad: [
-    { action: 'left', label: '◀' },
-    { action: 'action', label: 'TIR' },
-    { action: 'right', label: '▶' },
-  ],
-  padLayout: 'row',
   music: () => songFor(S.wave, Boolean(S.boss)),
 
   reset(api) {

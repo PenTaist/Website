@@ -24,6 +24,15 @@ export const games = [
     controls: { desktop: 'Flèches ou ZQSD. P pour la pause, M pour le son.', mobile: 'Glisse ou utilise la croix directionnelle.' },
     theme: { bg: '#20140b', accent: '#f2b84b' },
     canvas: true,
+    pad: {
+      layout: 'dpad',
+      buttons: [
+        { action: 'up', label: '▲' },
+        { action: 'left', label: '◀' },
+        { action: 'right', label: '▶' },
+        { action: 'down', label: '▼' },
+      ],
+    },
   },
   {
     slug: 'invasion',
@@ -36,6 +45,14 @@ export const games = [
     controls: { desktop: '← → ou Q D pour bouger, Espace pour tirer (maintenu : tir auto).', mobile: 'Boutons à l’écran, ou glisse le doigt pour déplacer le vaisseau.' },
     theme: { bg: '#07060f', accent: '#ff4d6d' },
     canvas: true,
+    pad: {
+      layout: 'row',
+      buttons: [
+        { action: 'left', label: '◀' },
+        { action: 'action', label: 'TIR' },
+        { action: 'right', label: '▶' },
+      ],
+    },
   },
   {
     slug: 'blocs',
@@ -48,6 +65,17 @@ export const games = [
     controls: { desktop: '← → bouger, ↑ ou X tourner, Z tourner à l’envers, ↓ descendre, Espace chute directe, C ou Shift réserve.', mobile: 'Boutons à l’écran, ou glisse et tape sur le plateau.' },
     theme: { bg: '#0b0a1a', accent: '#ff3fa4' },
     canvas: true,
+    pad: {
+      layout: 'row',
+      buttons: [
+        { action: 'left', label: '◀', area: 'l' },
+        { action: 'up', label: '⟳', area: 'rot', name: 'Tourner' },
+        { action: 'down', label: '▼', area: 'd' },
+        { action: 'right', label: '▶', area: 'r' },
+        { action: 'action', label: '⤓', area: 'drop', name: 'Chute rapide' },
+        { action: 'hold', label: '⇄', area: 'hold' },
+      ],
+    },
   },
   {
     slug: 'envol',

@@ -5,7 +5,7 @@ export const initTheme = () => {
   if (!button) return;
   const sync = () => {
     const light = root.dataset.theme === 'light';
-    button.setAttribute('aria-label', light ? 'Activer le thème sombre' : 'Activer le thème clair');
+    button.setAttribute('aria-label', `Sombre/Clair : passer au thème ${light ? 'sombre' : 'clair'}`);
     document.dispatchEvent(new CustomEvent('themechange', { detail: root.dataset.theme }));
   };
   button.addEventListener('click', () => {

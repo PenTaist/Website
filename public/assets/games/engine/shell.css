@@ -381,9 +381,17 @@ a {
 }
 
 @media (max-width: 560px) {
-  .g-title,
   .g-back-text {
     display: none;
+  }
+
+  .g-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .g-hud {
@@ -582,6 +590,10 @@ a {
     opacity: 1;
     transform: none;
   }
+}
+
+html:has(.g-body) {
+  scrollbar-gutter: stable;
 }
 
 .has-intro body {

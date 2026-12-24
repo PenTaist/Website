@@ -39,6 +39,7 @@ html:has(.g-fusion) {
 
 .g-fusion .g-app {
   --g-bar-h: 4.4rem;
+  --ratio: 480 / 700;
   --ratio-n: 0.6857;
 }
 
@@ -262,7 +263,7 @@ html:has(.g-fusion) {
 }
 
 .g-fusion .g-hud-label {
-  color: #4a2f0a;
+  color: #1f1204;
   font-size: 0.85rem;
   letter-spacing: 0.04em;
   text-shadow: 0 1px 0 rgb(255 240 190 / 0.5);
@@ -830,7 +831,12 @@ html:has(.g-fusion) {
 
 @media (max-width: 860px) {
   .g-fusion .g-title {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 

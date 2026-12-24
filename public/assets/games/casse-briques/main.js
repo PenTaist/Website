@@ -64,7 +64,6 @@ const api = createGame({
   width: W,
   height: H,
   tap: true,
-  padLayout: 'none',
   music: song,
   reset(a) {
     cur = a;

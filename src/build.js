@@ -1,21 +1,14 @@
 import fs from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { config } from './config.js';
 import { readData } from './lib/store.js';
 import { games } from './games.js';
-import { layout } from './templates/layout.js';
-import { home, terminalData } from './templates/home.js';
-import { jsonData } from './lib/html.js';
+import { layout, siteStyles } from './templates/layout.js';
+import { home } from './templates/home.js';
 import { gamesHub, notFound } from './templates/games.js';
 import { gameDocument } from './templates/game-page.js';
-
-const assetHash = (url) => {
-  const file = path.join(config.paths.public, url);
-  return createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 10);
-};
+import { bundleScript, createAssets, precompress } from './lib/assets.js';
 
 const personLd = (ctx) => ({
   '@type': 'Person',
@@ -57,7 +50,6 @@ const pages = (ctx) => {
       ogType: 'profile',
       boot: true,
       body: home(ctx.data),
-      dataScript: jsonData('site-data', terminalData(ctx.data)),
       preload: [{ href: '/assets/img/avatar-480.webp', as: 'image', type: 'image/webp' }],
       jsonLd: [
         graph(personLd(ctx), websiteLd(ctx), {
@@ -186,23 +178,27 @@ const llms = (ctx) => {
   ].join('\n');
 };
 
+const compactHtml = (content) => content.replace(/\n[ \t]+/g, '\n').replace(/\n{2,}/g, '\n');
+
 const write = async (file, content) => {
   const target = path.join(config.paths.public, file);
   await fs.mkdir(path.dirname(target), { recursive: true });
   const tmp = `${target}.tmp`;
-  await fs.writeFile(tmp, content);
+  await fs.writeFile(tmp, file.endsWith('.html') ? compactHtml(content) : content);
   await fs.rename(tmp, target);
 };
 
 export const build = async (data) => {
-  const hashes = new Map();
+  await Promise.all([
+    bundleScript(config.paths.public, '/assets/js/site.js', '/assets/js/main.js'),
+    ...games.map(({ slug }) => bundleScript(config.paths.public, `/assets/games/${slug}/game.js`, `/assets/games/${slug}/main.js`)),
+  ]);
+  const assets = await createAssets(config.paths.public);
+  await assets.bundle('/assets/css/site.css', siteStyles);
   const ctx = {
     data: data ?? (await readData()),
     siteUrl: config.siteUrl,
-    asset: (url) => {
-      if (!hashes.has(url)) hashes.set(url, assetHash(url));
-      return `${url}?v=${hashes.get(url)}`;
-    },
+    asset: assets.url,
   };
   const list = pages(ctx);
   await Promise.all([
@@ -210,6 +206,7 @@ export const build = async (data) => {
     write('sitemap.xml', sitemap(ctx, list)),
     write('llms.txt', llms(ctx)),
   ]);
+  await precompress(config.paths.public);
   return list.length;
 };
 

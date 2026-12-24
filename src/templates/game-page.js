@@ -4,6 +4,7 @@ import { head } from './head.js';
 import { icon } from './icons.js';
 
 const SCENE_ITEMS = 12;
+const PAD_NAMES = { left: 'Gauche', right: 'Droite', up: 'Haut', down: 'Bas', action: 'Action', hold: 'Réserve' };
 
 export const gameStyles = (game) => ['/assets/games/engine/shell.css', `/assets/games/${game.slug}/style.css`];
 
@@ -15,6 +16,9 @@ const intro = (skin) => html`
     <div class="g-intro-text">${skin.intro.map((line) => html`<p class="g-intro-line">${line}</p>`)}</div>
     <p class="g-intro-skip">Appuie sur une touche pour entrer</p>
   </div>`;
+
+const padButton = ({ action, label, area, name }) =>
+  html`<button type="button" class="g-pad-btn g-pad-${area ?? action}" data-action="${action}"${/\p{L}/u.test(label) ? '' : html` aria-label="${name ?? PAD_NAMES[action]}"`}>${label}</button>`;
 
 const overlay = (game) => html`
   <div class="g-overlay" data-overlay>
@@ -32,7 +36,7 @@ export const gameDocument = (ctx, page, game) => {
 <head>
   ${head(ctx, page)}
   ${gameStyles(game).map((href) => html`<link rel="stylesheet" href="${ctx.asset(href)}">`)}
-  <script type="module" src="${ctx.asset(`/assets/games/${game.slug}/main.js`)}"></script>
+  <script type="module" src="${ctx.asset(`/assets/games/${game.slug}/game.js`)}"></script>
 </head>
 <body class="g-body g-${game.slug}">
   ${intro(skin)}
@@ -40,7 +44,7 @@ export const gameDocument = (ctx, page, game) => {
 
   <div class="g-app" data-game="${game.slug}" data-label-pause="${skin.labels.pause}" data-label-resume="${skin.labels.resume}" data-label-retry="${skin.labels.retry}">
     <header class="g-bar">
-      <a class="g-back" href="/jeux/"><span class="g-back-arrow" aria-hidden="true">←</span> <span class="g-back-text">${skin.back}</span></a>
+      <a class="g-back" href="/jeux/" aria-label="${skin.back}"><span class="g-back-arrow" aria-hidden="true">←</span> <span class="g-back-text">${skin.back}</span></a>
       <h1 class="g-title" data-label="${game.name}">${game.name}</h1>
       <p class="g-hud">
         <span class="g-hud-item g-hud-score"><span class="g-hud-label">${skin.score}</span><b data-score>0</b></span>
@@ -62,14 +66,14 @@ export const gameDocument = (ctx, page, game) => {
         <span class="g-frame-i g-frame-4" aria-hidden="true"></span>
         <div class="g-stage" data-stage>${game.canvas ? overlay(game) : ''}</div>
       </div>
-      <div class="g-pad" data-pad></div>
+      <div class="g-pad" data-pad${game.canvas ? html` data-layout="${game.pad?.layout ?? 'none'}"` : ''}>${(game.pad?.buttons ?? []).map(padButton)}</div>
     </main>
   </div>
 
-  <article class="g-about">
+  <aside class="g-about" aria-labelledby="g-about-title">
     <header class="g-about-head">
       <p class="g-about-kicker">${game.universe}</p>
-      <h2>${skin.about}</h2>
+      <h2 id="g-about-title">${skin.about}</h2>
     </header>
     <section class="g-about-block">
       <h3>${game.name}</h3>
@@ -89,7 +93,7 @@ export const gameDocument = (ctx, page, game) => {
         <li><a href="/">← Retour au portfolio</a></li>
       </ul>
     </nav>
-  </article>
+  </aside>
   <noscript><p class="g-about">Ce jeu a besoin de JavaScript pour fonctionner.</p></noscript>
 </body>
 </html>`}`;

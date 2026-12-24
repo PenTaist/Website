@@ -5,6 +5,11 @@
   font-display: swap;
 }
 
+.g-blocs .g-app {
+  --ratio: 480 / 640;
+  --ratio-n: 0.75;
+}
+
 :root {
   --g-bg: #05030f;
   --g-fg: #f3ecff;

@@ -165,15 +165,6 @@ const api = createGame({
   name: 'Blocs',
   width: W,
   height: H,
-  padLayout: 'row',
-  pad: [
-    { action: 'left', label: '◀', area: 'l' },
-    { action: 'up', label: '⟳', area: 'rot' },
-    { action: 'down', label: '▼', area: 'd' },
-    { action: 'right', label: '▶', area: 'r' },
-    { action: 'action', label: '⤓', area: 'drop' },
-    { action: 'hold', label: '⇄', area: 'hold' },
-  ],
   music: () => songFor(1),
   reset(a) {
     cur = a;
