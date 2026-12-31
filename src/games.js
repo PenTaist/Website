@@ -3,6 +3,7 @@ import { skins } from './skins.js';
 export const games = [
   {
     slug: 'cafe-clicker',
+    shot: [1065, 640],
     name: 'Café Clicker',
     universe: 'Un petit café parisien, la nuit',
     genre: 'Incrémental',
@@ -15,6 +16,7 @@ export const games = [
   },
   {
     slug: 'snake',
+    shot: [864, 640],
     name: 'Snake',
     universe: 'Le tombeau des sables',
     genre: 'Arcade',
@@ -36,6 +38,7 @@ export const games = [
   },
   {
     slug: 'invasion',
+    shot: [478, 640],
     name: 'Invasion',
     universe: 'Orbite basse, 2087',
     genre: 'Shoot them up',
@@ -56,6 +59,7 @@ export const games = [
   },
   {
     slug: 'blocs',
+    shot: [416, 640],
     name: 'Blocs',
     universe: 'Néo-Tokyo sous la pluie',
     genre: 'Puzzle',
@@ -79,6 +83,7 @@ export const games = [
   },
   {
     slug: 'envol',
+    shot: [416, 640],
     name: 'Envol',
     universe: 'Les toits enneigés, une nuit d’hiver',
     genre: 'Arcade',
@@ -91,6 +96,7 @@ export const games = [
   },
   {
     slug: 'fusion',
+    shot: [454, 640],
     name: 'Fusion',
     universe: 'La forge du nain',
     genre: 'Puzzle',
@@ -103,6 +109,7 @@ export const games = [
   },
   {
     slug: 'casse-briques',
+    shot: [546, 640],
     name: 'Casse-briques',
     universe: 'Coucher de soleil rétro',
     genre: 'Arcade',

@@ -5,8 +5,8 @@
     "tagline": "Je conçois, sécurise et automatise des infrastructures.",
     "about": [
       "Passionné par le numérique depuis plus de 10 ans, je suis ingénieur systèmes, spécialisé dans les systèmes et réseaux.",
-      "Mon terrain de jeu : l'infrastructure et la cybersécurité. Je monte, durcis et automatise des environnements Linux, du réseau jusqu'aux services.",
-      "Je propose mes services numériques à la demande et je défends l'open source et les technologies libres."
+      "Mon terrain de jeu : l’infrastructure et la cybersécurité. Je monte, durcis et automatise des environnements Linux, du réseau jusqu’aux services.",
+      "Je propose mes services numériques à la demande et je défends l’open source et les technologies libres."
     ],
     "location": "France",
     "available": true,
@@ -137,7 +137,7 @@
     {
       "id": "penbash",
       "title": "PenBash",
-      "description": "Collection de scripts Bash pour automatiser des tâches d'administration système.",
+      "description": "Collection de scripts Bash pour automatiser des tâches d’administration système.",
       "tags": [
         "Bash",
         "Linux",

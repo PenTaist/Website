@@ -1,5 +1,6 @@
 import { html } from '../lib/html.js';
 import { head } from './head.js';
+import { icon } from './icons.js';
 
 export const siteStyles = ['/assets/css/tokens.css', '/assets/css/base.css', '/assets/css/layout.css', '/assets/css/home.css', '/assets/css/pages.css'];
 
@@ -19,8 +20,7 @@ const header = (ctx, section) => html`
     <nav class="main-nav" id="main-nav" aria-label="Navigation principale" data-nav>
       <ol>
         ${nav.map(
-          (item, i) => html`<li><a href="${item.href}"${item.section && item.section === section ? html` aria-current="page"` : ''}>
-            <span class="nav-num" aria-hidden="true">0${i + 1}</span><span class="nav-label" data-scramble-hover>${item.label}</span></a></li>`,
+          (item) => html`<li><a href="${item.href}"${item.section && item.section === section ? html` aria-current="page"` : ''}><span class="nav-label" data-scramble-hover>${item.label}</span></a></li>`,
         )}
       </ol>
     </nav>
@@ -37,13 +37,15 @@ const header = (ctx, section) => html`
 
 const footer = (ctx) => html`
   <footer class="site-footer">
-    <p class="footer-giant" aria-hidden="true">${ctx.data.profile.name.toUpperCase()}</p>
+    <pre class="footer-logout" aria-hidden="true"><span class="t-user">guest@pentaist</span>:<span class="t-path">~</span>$ exit
+déconnexion
+Connection to pentaist.fr closed.<span class="footer-caret">_</span></pre>
     <div class="footer-row">
-      <p>© ${new Date().getFullYear()} ${ctx.data.profile.name} — fait main, sans traceur ni cookie.</p>
+      <p>© ${new Date().getFullYear()} ${ctx.data.profile.name}. Fait main, sans traceur ni cookie.</p>
       <p class="footer-uptime">session uptime <span data-uptime>00:00:00</span></p>
       <ul class="footer-links">
-        ${ctx.data.profile.socials.map((s) => html`<li><a href="${s.url}" rel="me noopener" target="_blank">${s.label} ↗</a></li>`)}
-        <li><a href="#top" data-to-top>Haut de page ↑</a></li>
+        ${ctx.data.profile.socials.map((s) => html`<li><a href="${s.url}" rel="me noopener" target="_blank">${s.label} ${icon('external')}</a></li>`)}
+        <li><a href="#top" data-to-top>Haut de page</a></li>
       </ul>
     </div>
   </footer>`;

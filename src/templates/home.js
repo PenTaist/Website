@@ -1,12 +1,12 @@
 import { html } from '../lib/html.js';
 import { games } from '../games.js';
 import { cartridges } from './games.js';
+import { icon } from './icons.js';
 
 const BAR = 24;
 
-const sectionHead = (num, id, title, aside = '') => html`
+const sectionHead = (id, title, aside = '') => html`
   <header class="sec-head">
-    <span class="sec-num">${num}</span>
     <h2 id="${id}" data-scramble>${title}</h2>
     <span class="sec-rule" aria-hidden="true"></span>
     ${aside ? html`<p class="sec-aside">${aside}</p>` : ''}
@@ -20,7 +20,7 @@ const hero = ({ profile }) => html`
     <div class="hero-grid">
       <div class="hero-meta hero-meta-left">
         <p>// ${profile.role.toLowerCase()}</p>
-        <p>infra · réseau · cyber</p>
+        <p>infra, réseau, cyber</p>
         <p>${profile.location || 'Internet'}</p>
       </div>
       <div class="hero-meta hero-meta-right">
@@ -46,33 +46,33 @@ const hero = ({ profile }) => html`
       <div class="hero-bottom">
         <p class="hero-tagline">${profile.tagline}</p>
         <div class="hero-cta">
-          <a class="btn-raw" href="#projets" data-magnetic data-cursor="go">Voir les projets <span aria-hidden="true">→</span></a>
-          <a class="btn-raw btn-raw-ghost" href="/jeux/" data-magnetic data-cursor="play">Jouer <span aria-hidden="true">▶</span></a>
+          <a class="btn-raw" href="#projets" data-magnetic data-cursor="go">Voir les projets ${icon('arrow')}</a>
+          <a class="btn-raw btn-raw-ghost" href="/jeux/" data-magnetic data-cursor="play">${icon('gamepad')} Jouer</a>
         </div>
       </div>
       <a class="scroll-hint" href="#a-propos" aria-label="Défiler vers la suite"><span>scroll</span><i aria-hidden="true"></i></a>
     </div>
   </section>`;
 
-const marquee = ({ skills }, reverse = false) => {
+const marquee = ({ skills }) => {
   const items = skills.flatMap((g) => g.items.map((i) => i.name));
   const row = (hidden) => html`<ul class="marquee-row"${hidden ? html` aria-hidden="true"` : ''}>${items.map((n) => html`<li>${n}</li>`)}</ul>`;
-  return html`<div class="marquee${reverse ? ' is-reverse' : ''}" data-marquee aria-label="Technologies"><div class="marquee-track">${row(false)}${row(true)}</div></div>`;
+  return html`<div class="marquee" data-marquee aria-label="Technologies"><div class="marquee-track">${row(false)}${row(true)}</div></div>`;
 };
 
 const words = (text) => text.split(/\s+/).map((w) => html`<span class="w">${w} </span>`);
 
 const about = (data) => html`
   <section class="section about" id="a-propos" aria-labelledby="about-title">
-    ${sectionHead('01', 'about-title', 'À propos', 'whoami')}
+    ${sectionHead('about-title', 'À propos', 'whoami')}
     <p class="statement" data-words>${words(data.profile.about[0] ?? data.profile.tagline)}</p>
     <div class="about-grid">
       <div class="about-text">
         ${data.profile.about.slice(1).map((p) => html`<p>${p}</p>`)}
-        <p class="about-hint">Essaie le terminal → tape <kbd>help</kbd>.</p>
+        <p class="about-hint">Essaie le terminal : tape <kbd>help</kbd>.</p>
       </div>
       <div class="term" data-terminal data-site="${JSON.stringify(terminalData(data))}">
-        <div class="term-bar"><span></span><span></span><span></span><p>guest@pentaist: ~</p></div>
+        <div class="term-bar"><p>[pentaist] 0:bash*</p><p>ssh guest@pentaist.fr</p></div>
         <div class="term-body" data-term-output aria-live="polite">
           <p>Bienvenue sur pentaist.fr. Tape <b>help</b> pour la liste des commandes.</p>
         </div>
@@ -97,13 +97,13 @@ const stack = ({ skills }) => {
   const avg = (items) => Math.round(items.reduce((n, i) => n + i.level, 0) / items.length);
   return html`
   <section class="section stack" id="stack" aria-labelledby="stack-title">
-    ${sectionHead('02', 'stack-title', 'Stack', 'htop --sort=niveau')}
+    ${sectionHead('stack-title', 'Stack', 'htop --sort=niveau')}
     <div class="htop" data-htop>
       <div class="htop-meters">
         ${skills.map(
           (g) => html`<p class="meter"><span class="meter-name">${g.category}</span>${bar(avg(g.items))}<span class="meter-val">${avg(g.items)}%</span></p>`,
         )}
-        <p class="htop-summary">Tâches : <b>${rows.length}</b> au total, <b>${rows.filter((r) => r.level >= 70).length}</b> en exécution · Charge : 0.42 0.38 0.30 · Uptime : 10+ ans</p>
+        <p class="htop-summary">Tâches : <b>${rows.length}</b> au total, <b>${rows.filter((r) => r.level >= 70).length}</b> en exécution</p>
       </div>
       <div class="htop-filters" role="group" aria-label="Filtrer par catégorie" data-htop-filters>
         <button type="button" aria-pressed="true" data-cat="all"><kbd>F1</kbd>Tout</button>
@@ -126,10 +126,9 @@ const stack = ({ skills }) => {
   </section>`;
 };
 
-const projectCard = (p, i) => html`
+const projectCard = (p) => html`
   <article class="proj" data-status="${p.status}" data-cursor="${p.url || p.repo ? 'open' : ''}">
     <div class="proj-top">
-      <span class="proj-num">P/${String(i + 1).padStart(2, '0')}</span>
       <span class="proj-status is-${p.status}">${p.status === 'active' ? '● actif' : '○ inactif'}</span>
       ${p.year ? html`<span class="proj-year">${p.year}</span>` : ''}
     </div>
@@ -137,8 +136,8 @@ const projectCard = (p, i) => html`
     <p class="proj-desc">${p.description}</p>
     ${p.tags.length ? html`<ul class="proj-tags">${p.tags.map((t) => html`<li>#${t.toLowerCase().replace(/\s+/g, '-')}</li>`)}</ul>` : ''}
     <div class="proj-links">
-      ${p.url ? html`<a href="${p.url}" target="_blank" rel="noopener">Visiter ↗</a>` : ''}
-      ${p.repo ? html`<a href="${p.repo}" target="_blank" rel="noopener">Code source ↗</a>` : ''}
+      ${p.url ? html`<a href="${p.url}" target="_blank" rel="noopener">Visiter ${icon('external')}</a>` : ''}
+      ${p.repo ? html`<a href="${p.repo}" target="_blank" rel="noopener">Code source ${icon('external')}</a>` : ''}
     </div>
   </article>`;
 
@@ -148,7 +147,7 @@ const projects = ({ projects: list, profile }) => {
   return html`
   <section class="section projects" id="projets" aria-labelledby="projects-title" data-hscroll>
     <div class="projects-sticky">
-      ${sectionHead('03', 'projects-title', 'Projets', `ls ~/projets | wc -l → ${list.length}`)}
+      ${sectionHead('projects-title', 'Projets', `ls ~/projets | wc -l  # ${list.length}`)}
       <div class="flags" role="group" aria-label="Filtrer les projets" data-filters>
         <button type="button" aria-pressed="true" data-filter="all">--all</button>
         <button type="button" aria-pressed="false" data-filter="active">--active</button>
@@ -157,7 +156,7 @@ const projects = ({ projects: list, profile }) => {
       <div class="projects-viewport">
         <div class="projects-track" data-track>
           ${sorted.map(projectCard)}
-          ${github ? html`<a class="proj proj-more" href="${github.url}" target="_blank" rel="noopener" data-cursor="github"><span>Plus sur GitHub</span><span class="proj-more-arrow" aria-hidden="true">↗</span></a>` : ''}
+          ${github ? html`<a class="proj proj-more" href="${github.url}" target="_blank" rel="noopener" data-cursor="github"><span>Plus sur GitHub</span>${icon('external', '', 'proj-more-arrow')}</a>` : ''}
         </div>
       </div>
       <p class="projects-empty" data-empty hidden>Aucun projet ne correspond à ce filtre.</p>
@@ -167,7 +166,7 @@ const projects = ({ projects: list, profile }) => {
 
 const gamesSection = () => html`
   <section class="section games" id="jeux" aria-labelledby="games-title">
-    ${sectionHead('04', 'games-title', 'Mini-jeux', `${games.length} univers · s'ouvrent dans un nouvel onglet`)}
+    ${sectionHead('games-title', 'Mini-jeux', `${games.length} univers, chacun dans un nouvel onglet`)}
     ${cartridges(games)}
   </section>`;
 
@@ -176,18 +175,18 @@ const contact = ({ profile }) => {
   const others = profile.socials.filter((s) => s !== discord);
   return html`
   <section class="section contact" id="contact" aria-labelledby="contact-title">
-    ${sectionHead('05', 'contact-title', 'Contact', 'ping pentaist.fr')}
+    ${sectionHead('contact-title', 'Contact', 'ping pentaist.fr')}
     <p class="contact-lead">Une infra à monter, un service à sécuriser, ou juste envie de parler de libre ? Passe sur mon serveur Discord.</p>
-    ${discord ? html`<a class="contact-big" href="${discord.url}" target="_blank" rel="noopener" data-magnetic data-cursor="join"><span class="contact-big-text" data-text="DISCORD">DISCORD</span><span class="contact-big-arrow" aria-hidden="true">↗</span></a>` : ''}
+    ${discord ? html`<a class="contact-big" href="${discord.url}" target="_blank" rel="noopener" data-magnetic data-cursor="join"><span class="contact-big-text" data-text="DISCORD">DISCORD</span>${icon('external', '', 'contact-big-arrow')}</a>` : ''}
     <ul class="contact-links">
-      ${profile.email ? html`<li><a href="mailto:${profile.email}">${profile.email} ↗</a></li>` : ''}
-      ${others.map((s) => html`<li><a href="${s.url}" target="_blank" rel="me noopener">${s.label} ↗</a></li>`)}
+      ${profile.email ? html`<li><a href="mailto:${profile.email}">${profile.email}</a></li>` : ''}
+      ${others.map((s) => html`<li><a href="${s.url}" target="_blank" rel="me noopener">${s.label} ${icon('external')}</a></li>`)}
     </ul>
   </section>`;
 };
 
 export const home = (data) =>
-  html`${hero(data)}${marquee(data)}${about(data)}${stack(data)}${marquee(data, true)}${projects(data)}${gamesSection()}${contact(data)}`;
+  html`${hero(data)}${marquee(data)}${about(data)}${stack(data)}${projects(data)}${gamesSection()}${contact(data)}`;
 
 export const terminalData = ({ profile, skills, projects: list }) => ({
   name: profile.name,
